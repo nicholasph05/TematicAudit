@@ -480,6 +480,99 @@
     
 
 
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#clinicaEjemplo -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#clinicaEjemplo">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#clinicaIncompleta -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#clinicaIncompleta">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#contactoClinica -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#contactoClinica">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#contactoUni -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#contactoUni">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#programaIngenieria -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#programaIngenieria">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#servicioConsulta -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#servicioConsulta">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#sitioClinicaFallas -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#sitioClinicaFallas">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#clinicaIncompleta"/>
+        <ontologia:tieneTematica rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Salud"/>
+        <ontologia:url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://clinica-fallas.test</ontologia:url>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#sitioClinicaOK -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#sitioClinicaOK">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#clinicaEjemplo"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#contactoClinica"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#servicioConsulta"/>
+        <ontologia:tieneTematica rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Salud"/>
+        <ontologia:url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://clinica-ejemplo.test</ontologia:url>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#sitioUniOK -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#sitioUniOK">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#contactoUni"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#programaIngenieria"/>
+        <ontologia:declaraEntidad rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#uniEjemplo"/>
+        <ontologia:tieneTematica rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EducacionUniversitaria"/>
+        <ontologia:url rdf:datatype="http://www.w3.org/2001/XMLSchema#anyURI">https://uni-ejemplo.test</ontologia:url>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#uniEjemplo -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#uniEjemplo">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Universidad"/>
+    </owl:NamedIndividual>
+    
+
+
     <!-- 
     ///////////////////////////////////////////////////////////////////////////////////////
     //
