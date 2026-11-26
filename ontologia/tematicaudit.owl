@@ -212,6 +212,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Curso">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/Course"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -220,6 +222,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Direccion">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/PostalAddress"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -228,6 +232,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Docente">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/Person"/>
+        <ontologia:equivalenteSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:equivalenteSchema>
     </owl:Class>
     
 
@@ -266,6 +272,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Especialidad">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/MedicalSpecialty"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -274,6 +282,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Medico">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/Physician"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -282,6 +292,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Organizacion">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/Organization"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -290,6 +302,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/MedicalOrganization"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -298,6 +312,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/EducationalOccupationalProgram"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -306,6 +322,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/ContactPoint"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -314,6 +332,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/MedicalProcedure"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -334,6 +354,8 @@
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Universidad">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+        <ontologia:equivalenteSchema rdf:resource="https://schema.org/CollegeOrUniversity"/>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ontologia:esObligatoria>
     </owl:Class>
     
 
