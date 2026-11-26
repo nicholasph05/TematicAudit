@@ -233,7 +233,7 @@
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Docente">
         <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
         <ontologia:equivalenteSchema rdf:resource="https://schema.org/Person"/>
-        <ontologia:equivalenteSchema rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:equivalenteSchema>
+        <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</ontologia:esObligatoria>
     </owl:Class>
     
 
@@ -338,6 +338,98 @@
     
 
 
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#SitioEducacion -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioEducacion">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#tieneTematica"/>
+                        <owl:hasValue rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EducacionUniversitaria"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#SitioEducacionCompleto -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioEducacionCompleto">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioEducacion"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad"/>
+                        <owl:someValuesFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad"/>
+                        <owl:someValuesFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad"/>
+                        <owl:someValuesFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Universidad"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#SitioSalud -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioSalud">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#tieneTematica"/>
+                        <owl:hasValue rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Salud"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#SitioSaludCompleto -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioSaludCompleto">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioSalud"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad"/>
+                        <owl:someValuesFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad"/>
+                        <owl:someValuesFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+                    </owl:Restriction>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad"/>
+                        <owl:someValuesFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+    </owl:Class>
+    
+
+
     <!-- https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb -->
 
     <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
@@ -357,6 +449,34 @@
         <ontologia:equivalenteSchema rdf:resource="https://schema.org/CollegeOrUniversity"/>
         <ontologia:esObligatoria rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</ontologia:esObligatoria>
     </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#EducacionUniversitaria -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EducacionUniversitaria">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Tematica"/>
+        <owl:differentFrom rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Salud"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Salud -->
+
+    <owl:NamedIndividual rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Salud">
+        <rdf:type rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Tematica"/>
+    </owl:NamedIndividual>
     
 
 
