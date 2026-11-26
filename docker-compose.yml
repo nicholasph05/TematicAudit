@@ -1,0 +1,42 @@
+name: tematicaudit
+
+services:
+  mongo:
+    image: mongo:7.0
+    container_name: ta-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: tematicaudit
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - ta-net
+
+  xmpp:
+    build: ./xmpp
+    container_name: ta-xmpp
+    restart: unless-stopped
+    environment:
+      XMPP_PASSWORD: ${XMPP_PASSWORD}
+    ports:
+      - "5222:5222"
+    volumes:
+      - xmpp-data:/var/lib/prosody
+    networks:
+      - ta-net
+
+volumes:
+  mongo-data:
+  xmpp-data:
+
+networks:
+  ta-net:
+    name: ta-net
