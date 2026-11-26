@@ -1,0 +1,396 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/nicho/ontologies/2026/10/untitled-ontology-11/"
+     xml:base="http://www.semanticweb.org/nicho/ontologies/2026/10/untitled-ontology-11/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:ontologia="https://nicholasph05.github.io/TematicAudit/ontologia#">
+    <owl:Ontology rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#equivalenteSchema -->
+
+    <owl:AnnotationProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#equivalenteSchema"/>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#esObligatoria -->
+
+    <owl:AnnotationProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#esObligatoria"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#declaraEntidad">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#dictaCurso -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#dictaCurso">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Docente"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Curso"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#imparte -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#imparte">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Universidad"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#incluyeCurso -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#incluyeCurso">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Curso"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#ofreceServicio -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ofreceServicio">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#tieneContacto -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#tieneContacto">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#tieneDireccion -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#tieneDireccion">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Direccion"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#tieneEspecialidad -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#tieneEspecialidad">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Medico"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Especialidad"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#tieneTematica -->
+
+    <owl:ObjectProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#tieneTematica">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+        <rdfs:range rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Tematica"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#codigoSNIES -->
+
+    <owl:DatatypeProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#codigoSNIES">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#email -->
+
+    <owl:DatatypeProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#email">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#nombre -->
+
+    <owl:DatatypeProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#nombre">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#telefono -->
+
+    <owl:DatatypeProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#telefono">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#url -->
+
+    <owl:DatatypeProperty rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#url">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Curso -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Curso">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Direccion -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Direccion">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Docente -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Docente">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Entidad -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Especialidad -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Especialidad">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Medico -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Medico">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Organizacion -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Organizacion">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+    </owl:Class>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Tematica -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Tematica"/>
+    
+
+
+    <!-- https://nicholasph05.github.io/TematicAudit/ontologia#Universidad -->
+
+    <owl:Class rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Universidad">
+        <rdfs:subClassOf rdf:resource="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Curso"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Docente"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Universidad"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Direccion"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Organizacion"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Entidad"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#SitioWeb"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Tematica"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadComun"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadEducacion"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#EntidadSalud"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Especialidad"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#Medico"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica"/>
+            <rdf:Description rdf:about="https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
