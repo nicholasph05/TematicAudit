@@ -1,0 +1,222 @@
+[
+  {
+    "tematica": "Salud",
+    "ontologiaIRI": "https://nicholasph05.github.io/TematicAudit/ontologia#Salud",
+    "descripcion": "Sitios de clínicas, hospitales y servicios médicos: transmiten confianza, calma y legibilidad.",
+    "paleta": {
+      "recomendados": [
+        {
+          "nombre": "Azul clínico",
+          "hex": "#0077B6",
+          "rol": "primario"
+        },
+        {
+          "nombre": "Verde azulado",
+          "hex": "#00A896",
+          "rol": "secundario"
+        },
+        {
+          "nombre": "Celeste suave",
+          "hex": "#90E0EF",
+          "rol": "acento"
+        },
+        {
+          "nombre": "Blanco",
+          "hex": "#FFFFFF",
+          "rol": "fondo"
+        }
+      ],
+      "penalizados": [
+        {
+          "hex": "#FF0000",
+          "motivo": "Rojo puro: asociado a alarma y emergencia."
+        },
+        {
+          "hex": "#FF00FF",
+          "motivo": "Magenta saturado: resta sobriedad."
+        }
+      ]
+    },
+    "tipografia": {
+      "recomendadas": [
+        "Open Sans",
+        "Roboto",
+        "Lato",
+        "Source Sans 3",
+        "Nunito Sans",
+        "Arial",
+        "Helvetica"
+      ],
+      "penalizadas": [
+        "Comic Sans MS",
+        "Papyrus",
+        "Impact",
+        "Brush Script MT",
+        "Chiller",
+        "Jokerman"
+      ],
+      "tamanoMinimoPx": 16
+    },
+    "entidadesRequeridas": [
+      {
+        "clase": "OrganizacionMedica",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#OrganizacionMedica",
+        "schema": "https://schema.org/MedicalOrganization",
+        "obligatoria": true
+      },
+      {
+        "clase": "ServicioMedico",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#ServicioMedico",
+        "schema": "https://schema.org/MedicalProcedure",
+        "obligatoria": true
+      },
+      {
+        "clase": "PuntoContacto",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto",
+        "schema": "https://schema.org/ContactPoint",
+        "obligatoria": true
+      },
+      {
+        "clase": "Medico",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Medico",
+        "schema": "https://schema.org/Physician",
+        "obligatoria": false
+      },
+      {
+        "clase": "Especialidad",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Especialidad",
+        "schema": "https://schema.org/MedicalSpecialty",
+        "obligatoria": false
+      },
+      {
+        "clase": "Direccion",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Direccion",
+        "schema": "https://schema.org/PostalAddress",
+        "obligatoria": false
+      }
+    ],
+    "umbrales": {
+      "distanciaColor": {
+        "cerca": 15,
+        "lejos": 50
+      },
+      "contrasteMinimo": 4.5,
+      "puntaje": {
+        "inadecuadoMax": 45,
+        "apropiadoMin": 75
+      }
+    },
+    "version": 1,
+    "actualizado": "2026-11-26T00:00:00Z"
+  },
+  {
+    "tematica": "EducacionUniversitaria",
+    "ontologiaIRI": "https://nicholasph05.github.io/TematicAudit/ontologia#EducacionUniversitaria",
+    "descripcion": "Sitios de universidades y programas académicos: transmiten tradición, seriedad y claridad.",
+    "paleta": {
+      "recomendados": [
+        {
+          "nombre": "Azul marino",
+          "hex": "#1D3557",
+          "rol": "primario"
+        },
+        {
+          "nombre": "Vino institucional",
+          "hex": "#7B2D26",
+          "rol": "secundario"
+        },
+        {
+          "nombre": "Dorado",
+          "hex": "#E9C46A",
+          "rol": "acento"
+        },
+        {
+          "nombre": "Gris claro",
+          "hex": "#F8F9FA",
+          "rol": "fondo"
+        }
+      ],
+      "penalizados": [
+        {
+          "hex": "#39FF14",
+          "motivo": "Verde neón: poco institucional."
+        },
+        {
+          "hex": "#FF00FF",
+          "motivo": "Magenta saturado: resta seriedad."
+        }
+      ]
+    },
+    "tipografia": {
+      "recomendadas": [
+        "Merriweather",
+        "Georgia",
+        "Source Serif 4",
+        "Roboto",
+        "Open Sans",
+        "Montserrat",
+        "Arial"
+      ],
+      "penalizadas": [
+        "Comic Sans MS",
+        "Papyrus",
+        "Impact",
+        "Brush Script MT",
+        "Chiller",
+        "Jokerman"
+      ],
+      "tamanoMinimoPx": 16
+    },
+    "entidadesRequeridas": [
+      {
+        "clase": "Universidad",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Universidad",
+        "schema": "https://schema.org/CollegeOrUniversity",
+        "obligatoria": true
+      },
+      {
+        "clase": "ProgramaAcademico",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#ProgramaAcademico",
+        "schema": "https://schema.org/EducationalOccupationalProgram",
+        "obligatoria": true
+      },
+      {
+        "clase": "PuntoContacto",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#PuntoContacto",
+        "schema": "https://schema.org/ContactPoint",
+        "obligatoria": true
+      },
+      {
+        "clase": "Curso",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Curso",
+        "schema": "https://schema.org/Course",
+        "obligatoria": false
+      },
+      {
+        "clase": "Docente",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Docente",
+        "schema": "https://schema.org/Person",
+        "obligatoria": false
+      },
+      {
+        "clase": "Direccion",
+        "iri": "https://nicholasph05.github.io/TematicAudit/ontologia#Direccion",
+        "schema": "https://schema.org/PostalAddress",
+        "obligatoria": false
+      }
+    ],
+    "umbrales": {
+      "distanciaColor": {
+        "cerca": 20,
+        "lejos": 60
+      },
+      "contrasteMinimo": 4.5,
+      "puntaje": {
+        "inadecuadoMax": 40,
+        "apropiadoMin": 70
+      }
+    },
+    "version": 1,
+    "actualizado": "2026-11-26T00:00:00Z"
+  }
+]

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Santa Lucía — Medicina general y especializada</title>
+  <meta name="description" content="Clínica Santa Lucía: consulta médica general, pediatría y laboratorio clínico en Bogotá.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Clínica Santa Lucía">
+  <meta property="og:description" content="Consulta médica general, pediatría y laboratorio clínico.">
+  <meta property="og:image" content="https://clinica-santa-lucia.test/logo.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "name": "Clínica Santa Lucía",
+        "url": "https://clinica-santa-lucia.test",
+        "medicalSpecialty": { "@type": "MedicalSpecialty", "name": "Pediatric" },
+        "availableService": [
+          { "@type": "MedicalProcedure", "name": "Consulta médica general" },
+          { "@type": "MedicalTest", "name": "Laboratorio clínico" }
+        ],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+57-601-555-0100",
+          "contactType": "citas",
+          "email": "citas@clinica-santa-lucia.test"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Calle 100 # 15-20",
+          "addressLocality": "Bogotá",
+          "addressCountry": "CO"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root { --primario: #0077B6; --secundario: #00A896; --acento: #90E0EF; }
+    body { margin: 0; font-family: 'Open Sans', Roboto, sans-serif; font-size: 16px;
+           color: #1F2933; background-color: #FFFFFF; line-height: 1.6; }
+    header { background-color: var(--primario); color: #FFFFFF; padding: 1.5rem 2rem; }
+    nav a { color: #FFFFFF; margin-right: 1rem; text-decoration: none; }
+    main { max-width: 960px; margin: 0 auto; padding: 2rem; }
+    h1, h2 { font-family: 'Open Sans', sans-serif; color: var(--primario); }
+    .servicio { border-left: 4px solid var(--secundario); padding: .5rem 1rem; margin: 1rem 0; }
+    .aviso { background-color: var(--acento); color: #023047; padding: 1rem; border-radius: 8px; }
+    .boton { background-color: var(--primario); color: #FFFFFF; padding: .6rem 1.2rem; border-radius: 6px; }
+    footer { background-color: #F1F5F9; color: #334155; padding: 1.5rem 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Clínica Santa Lucía</strong>
+    <nav><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav>
+  </header>
+  <main>
+    <h1>Cuidamos tu salud y la de tu familia</h1>
+    <p class="aviso">Agenda tu cita en línea o por teléfono, de lunes a sábado.</p>
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <article class="servicio"><h3>Consulta médica general</h3><p>Atención para adultos y niños.</p></article>
+      <article class="servicio"><h3>Laboratorio clínico</h3><p>Resultados en 24 horas.</p></article>
+    </section>
+    <a class="boton" href="#contacto">Pedir cita</a>
+  </main>
+  <footer id="contacto">
+    <p>Calle 100 # 15-20, Bogotá · +57 601 555 0100 · citas@clinica-santa-lucia.test</p>
+  </footer>
+</body>
+</html>

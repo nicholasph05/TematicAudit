@@ -1,0 +1,17 @@
+# Agentes y mensajería XMPP
+spade==4.1.4
+greenlet==3.5.6
+# Análisis semántico
+beautifulsoup4==4.15.0
+rdflib==7.6.0
+owlrl==7.6.2
+# Lógica difusa
+scikit-fuzzy==0.5.0
+numpy==2.5.5
+scipy==1.18.1
+networkx==3.7
+# API, descarga y persistencia
+fastapi==0.165.0
+uvicorn==0.55.0
+httpx==0.29.0
+pymongo==4.20.2

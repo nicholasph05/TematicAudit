@@ -1,0 +1,13 @@
+<header class="barra">
+  <div class="contenedor barra-contenido">
+    <a routerLink="/" class="marca"><span class="logo" aria-hidden="true">◆</span> TematicAudit</a>
+    <nav>
+      <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Auditar</a>
+      <a routerLink="/historial" routerLinkActive="activo">Historial</a>
+    </nav>
+  </div>
+</header>
+<main class="contenedor">
+  <router-outlet />
+</main>
+<footer class="contenedor pie">Web Semántica · Ontología OWL · Sistema multiagente SPADE · Lógica difusa</footer>

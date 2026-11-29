@@ -1,0 +1,51 @@
+<section class="tarjeta formulario">
+  <h1>Auditar un sitio web</h1>
+  <p class="subtitulo">Los agentes revisan los metadatos semánticos contra la ontología de la temática
+    y evalúan colores y tipografías con lógica difusa.</p>
+
+  <form (ngSubmit)="auditar()" #f="ngForm">
+    <div class="campos">
+      <label class="campo">
+        <span>URL del sitio</span>
+        <input type="url" name="url" [(ngModel)]="url" required pattern="https?://.+"
+               placeholder="https://www.ejemplo.com" #campoUrl="ngModel" [disabled]="cargando()" />
+        @if (campoUrl.invalid && campoUrl.touched) {
+          <small class="mal">Escribe una URL que empiece por http:// o https://</small>
+        }
+      </label>
+      <label class="campo">
+        <span>Temática</span>
+        <select name="tematica" [(ngModel)]="tematica" required [disabled]="cargando()">
+          @for (t of tematicas(); track t) {
+            <option [value]="t">{{ nombres[t] ?? t }}</option>
+          }
+        </select>
+      </label>
+      <button type="submit" class="boton" [disabled]="f.invalid || cargando()">
+        {{ cargando() ? 'Analizando…' : 'Auditar' }}
+      </button>
+    </div>
+  </form>
+
+  <p class="ejemplos">Probar con:
+    @for (e of ejemplos; track e.url) {
+      <button type="button" class="enlace" (click)="usarEjemplo(e)" [disabled]="cargando()">{{ e.nombre }}</button>
+    }
+  </p>
+</section>
+
+@if (cargando()) {
+  <section class="tarjeta"><app-carga /></section>
+}
+
+@if (error(); as e) {
+  <section class="tarjeta aviso-error" role="alert">
+    <strong>No se pudo completar la auditoría</strong>
+    <p>{{ e.mensaje }}</p>
+    <code>{{ e.error }}</code>
+  </section>
+}
+
+@if (resultado(); as r) {
+  <app-resultado [auditoria]="r" />
+}

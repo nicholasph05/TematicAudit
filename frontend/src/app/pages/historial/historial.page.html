@@ -1,0 +1,41 @@
+<section class="tarjeta">
+  <div class="titulo-con-accion">
+    <h1>Historial de auditorías</h1>
+    <input type="search" placeholder="Filtrar por URL" [ngModel]="filtro()" (ngModelChange)="filtro.set($event)"
+           aria-label="Filtrar por URL" />
+  </div>
+  <p class="subtitulo">Resultados guardados en MongoDB. Al abrir uno se muestra tal como quedó, sin volver a escanear el sitio.</p>
+
+  @if (cargando()) {
+    <p>Cargando…</p>
+  } @else if (error(); as e) {
+    <p class="aviso rojo">{{ e.mensaje }}</p>
+  } @else {
+    <table class="tabla historial">
+      <thead>
+        <tr><th>Fecha</th><th>Sitio</th><th>Temática</th><th>Estado</th><th class="num">Global</th>
+            <th class="num">Semántica</th><th>Diseño</th></tr>
+      </thead>
+      <tbody>
+        @for (a of visibles(); track a.id) {
+          <tr>
+            <td class="fecha">{{ a.fecha | date: 'd MMM, HH:mm' }}</td>
+            <td class="url"><a [routerLink]="['/auditorias', a.id]">{{ a.url }}</a></td>
+            <td>{{ nombres[a.tematica] ?? a.tematica }}</td>
+            <td><app-estado [alerta]="a.alerta" /></td>
+            <td class="num"><strong>{{ a.puntuacionGlobal | number: '1.0-1' }}</strong></td>
+            <td class="num">
+              {{ a.semantico?.puntaje ?? '—' }}
+              @if (a.semantico?.faltantes?.length) {
+                <small class="mal">({{ a.semantico?.faltantes?.length }} faltan)</small>
+              }
+            </td>
+            <td>{{ a.diseno?.clasificacion ?? '—' }}</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="7" class="vacio-tabla">Todavía no hay auditorías.</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</section>

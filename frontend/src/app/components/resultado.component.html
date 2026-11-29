@@ -1,0 +1,160 @@
+@let a = auditoria();
+<article class="resultado">
+  <header class="tarjeta cabecera">
+    <div class="cabecera-info">
+      <app-estado [alerta]="a.alerta" />
+      <h2 class="url"><a [href]="a.url" target="_blank" rel="noopener">{{ a.url }}</a></h2>
+      <p class="meta">
+        Temática: <strong>{{ tematica() }}</strong> ·
+        {{ a.fecha | date: 'd MMM y, HH:mm' }} ·
+        {{ a.duracionMs / 1000 | number: '1.1-1' }} s ·
+        estado <strong>{{ a.estado }}</strong>
+      </p>
+      @for (e of errores(); track e[0]) {
+        <p class="aviso rojo">El agente {{ e[0] }} no respondió: {{ e[1] }}</p>
+      }
+    </div>
+    <app-medidor [valor]="a.puntuacionGlobal" etiqueta="Puntuación global" />
+  </header>
+
+  <div class="columnas">
+    <!-- ================= Semántica ================= -->
+    <section class="tarjeta">
+      <h3>Análisis semántico <small>AgenteSemantico</small></h3>
+      @if (a.semantico; as s) {
+        <div class="resumen">
+          <app-medidor [valor]="s.puntaje" etiqueta="Puntaje semántico" />
+          <div>
+            <p class="dato">
+              <strong>{{ obligatorias().presentes }} de {{ obligatorias().total }}</strong>
+              entidades obligatorias ({{ s.cobertura | percent }})
+            </p>
+            <p class="etiqueta-campo">Clasificación ontológica (OWL 2 RL)</p>
+            <p class="chips">
+              @for (c of s.clasificacionOntologica; track c; let ultimo = $last) {
+                <span class="chip" [class.fuerte]="ultimo">{{ c }}</span>
+              }
+            </p>
+          </div>
+        </div>
+
+        <table class="tabla">
+          <thead><tr><th>Entidad</th><th>schema.org</th><th>Tipo</th><th>Estado</th></tr></thead>
+          <tbody>
+            @for (e of s.entidades; track e.clase) {
+              <tr [class.falta]="!e.presente && e.obligatoria">
+                <td>{{ e.clase }}</td>
+                <td><code>{{ tipoSchema(e.schema) }}</code></td>
+                <td>{{ e.obligatoria ? 'Obligatoria' : 'Opcional' }}</td>
+                <td>
+                  @if (e.presente) {
+                    <span class="ok">✓ Presente</span> <small>({{ e.fuentes.join(', ') }})</small>
+                  } @else {
+                    <span [class]="e.obligatoria ? 'mal' : 'suave'">✗ Falta</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <p class="etiqueta-campo">Tipos schema.org encontrados por formato</p>
+        <p class="chips">
+          @for (f of fuentesMetadatos(); track f.fuente) {
+            <span class="chip" [class.vacio]="f.n === 0">{{ f.fuente }}: {{ f.n }}</span>
+          }
+          <span class="chip" [class.vacio]="!tieneOpenGraph()">Open Graph: {{ tieneOpenGraph() ? 'sí' : 'no' }}</span>
+        </p>
+        <p class="etiqueta-campo">Etiquetas HTML5</p>
+        <p class="chips">
+          @for (t of etiquetasHtml5(); track t.etiqueta) {
+            <span class="chip" [class.vacio]="t.n === 0">&lt;{{ t.etiqueta }}&gt; {{ t.n }}</span>
+          }
+        </p>
+        @if (s.tiposSinMapear.length) {
+          <p class="nota">Tipos sin equivalencia en la ontología: {{ s.tiposSinMapear.join(', ') }}</p>
+        }
+      } @else {
+        <p class="aviso rojo">Sin resultado semántico.</p>
+      }
+    </section>
+
+    <!-- ================= Diseño ================= -->
+    <section class="tarjeta">
+      <h3>Diseño UI/UX <small>AgenteDiseno · lógica difusa</small></h3>
+      @if (a.diseno; as d) {
+        <div class="resumen">
+          <app-medidor [valor]="d.puntaje" etiqueta="Puntaje difuso" />
+          <div>
+            <p class="dato">Clasificación:
+              <span class="clasif" [class]="'clasif ' + d.clasificacion">{{ d.clasificacion }}</span></p>
+            <p class="etiqueta-campo">Reglas con mayor activación</p>
+            <ul class="reglas">
+              @for (r of d.reglasActivadas.slice(0, 3); track $index) {
+                <li><span class="fuerza">{{ r.fuerza | number: '1.2-2' }}</span> {{ textoRegla(r) }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <p class="etiqueta-campo">Grados de pertenencia</p>
+        <app-grafica-difusa [diseno]="d" />
+
+        <p class="etiqueta-campo">Colores del sitio (ΔE a la paleta recomendada)</p>
+        <div class="muestras">
+          @for (c of d.estilos.colores.slice(0, 10); track c.hex) {
+            <div class="muestra" [class.penalizado]="penalizados().has(c.hex)">
+              <span class="color" [style.background]="c.hex"></span>
+              <code>{{ c.hex }}</code>
+            </div>
+          }
+        </div>
+        @for (c of d.detalle.coloresPenalizados; track c.hex) {
+          <p class="aviso rojo">{{ c.hex }}: {{ c.motivo }}</p>
+        }
+
+        <p class="etiqueta-campo">Tipografías</p>
+        <p class="chips">
+          @for (f of d.detalle.detalleFuentes; track f.familia) {
+            <span class="chip" [class]="'chip fuente-' + etiquetaFuente(f.valor)">
+              {{ f.familia }} · {{ etiquetaFuente(f.valor) }}</span>
+          } @empty {
+            <span class="chip vacio">Sin fuentes declaradas</span>
+          }
+        </p>
+
+        <p class="etiqueta-campo">Contraste y tamaño</p>
+        <p class="dato">
+          Base {{ d.estilos.contrasteBase | number: '1.1-1' }}:1 ·
+          mediana {{ d.estilos.contrasteMediana | number: '1.1-1' }}:1 ·
+          mínimo <span [class.mal]="d.estilos.contrasteMinimo < 4.5">{{ d.estilos.contrasteMinimo | number: '1.1-1' }}:1</span>
+          · texto base {{ d.estilos.tamanoBasePx ?? 16 }} px
+        </p>
+      } @else {
+        <p class="aviso rojo">Sin resultado de diseño.</p>
+      }
+    </section>
+  </div>
+
+  <section class="tarjeta">
+    <h3>Recomendaciones de mantenimiento <small>{{ a.recomendaciones.length }}</small></h3>
+    @if (a.recomendaciones.length) {
+      <ul class="recomendaciones">
+        @for (r of a.recomendaciones; track $index) {
+          <li [class]="r.prioridad">
+            <span class="prioridad">{{ r.prioridad }}</span>
+            <span class="origen">{{ r.origen === 'semantico' ? 'Semántica' : 'Diseño' }}</span>
+            {{ r.mensaje }}
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="aviso verde">El sitio cumple todas las reglas de su temática.</p>
+    }
+  </section>
+
+  <section class="tarjeta">
+    <h3>Mensajes entre agentes <small>FIPA-ACL · conversación {{ a.conversacion }}</small></h3>
+    <app-bitacora [entradas]="a.bitacoraACL" />
+  </section>
+</article>
